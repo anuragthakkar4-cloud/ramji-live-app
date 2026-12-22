@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">रामजी लाइव ऐप</string>
+    <string name="notification_channel_name">रामजी लाइव प्रसारण</string>
+    <string name="notification_channel_desc">सक्रिय स्क्रीन और ऑडियो लाइव स्ट्रीम सूचना</string>
+    <string name="notification_title_live">रामजी लाइव — लाइव प्रसारण जारी</string>
+    <string name="notification_title_paused">रामजी लाइव — प्राइवेसी पॉज़</string>
+    <string name="notification_title_reconnecting">रामजी लाइव — पुनः जुड़ रहा है</string>
+    <string name="notification_action_stop">रोकें</string>
+</resources>

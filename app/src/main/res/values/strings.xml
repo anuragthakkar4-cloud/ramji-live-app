@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ramji Live App</string>
+    <string name="notification_channel_name">Ramji Live Broadcast</string>
+    <string name="notification_channel_desc">Active screen and audio live stream notification</string>
+    <string name="notification_title_live">Ramji Live — Broadcasting</string>
+    <string name="notification_title_paused">Ramji Live — Privacy Paused</string>
+    <string name="notification_title_reconnecting">Ramji Live — Reconnecting</string>
+    <string name="notification_action_stop">Stop</string>
+</resources>
