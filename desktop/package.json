@@ -29,19 +29,22 @@
     ],
     "win": {
       "icon": "assets/apni-stream.ico",
-     ${arch}: [
+      "target": [
         {
-          ${arch}: "portable",
+          "target": "portable",
           "arch": ["x64"]
         },
         {
-         ${arch}: "nsis",
+          "target": "nsis",
           "arch": ["x64"]
         }
-      ],
-      "artifactName": "Apni-Stream-${version}-${target}.${ext}"
+      ]
+    },
+    "portable": {
+      "artifactName": "Apni-Stream-${version}-Portable.${ext}"
     },
     "nsis": {
+      "artifactName": "Apni-Stream-${version}-Setup.${ext}",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "shortcutName": "Apni Stream"
