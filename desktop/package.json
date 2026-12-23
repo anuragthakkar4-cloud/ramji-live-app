@@ -29,13 +29,13 @@
     ],
     "win": {
       "icon": "assets/apni-stream.ico",
-      "target": [
+     ${arch}: [
         {
-          "target": "portable",
+          ${arch}: "portable",
           "arch": ["x64"]
         },
         {
-          "target": "nsis",
+         ${arch}: "nsis",
           "arch": ["x64"]
         }
       ],
