@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramji Live App — Screen &amp; YouTube Live Streaming</title>
+  <style>
+    :root {
+      --bg: #121214;
+      --surface: #1c1c21;
+      --surface-alt: #25252c;
+      --saffron: #ff9933;
+      --amber: #ffb300;
+      --text: #f5f5f7;
+      --muted: #b0b3bc;
+      --border: #32323c;
+      --ok: #4caf50;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 64px;
+    }
+    .container { max-width: 880px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--saffron), var(--amber));
+      display: grid; place-items: center; color: #121214; font-weight: 800; font-size: 22px;
+    }
+    .lang-btn {
+      background: var(--surface);
+      color: var(--amber);
+      border: 1px solid var(--saffron);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero {
+      background: linear-gradient(145deg, #1f1b16, var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      margin-bottom: 24px;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.5rem); margin-bottom: 10px; }
+    .accent { color: var(--saffron); }
+    .subtitle { color: var(--muted); max-width: 640px; margin-bottom: 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--saffron), var(--amber));
+      color: #121214;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 13px 22px;
+      border-radius: 12px;
+      display: inline-block;
+    }
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h2 { font-size: 1.1rem; color: var(--amber); margin-bottom: 8px; }
+    .card p, .card li { color: var(--muted); font-size: 0.95rem; }
+    ol { padding-left: 20px; }
+    code {
+      background: #0b0b0d;
+      color: var(--amber);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    pre {
+      background: #0b0b0d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      overflow-x: auto;
+      color: #e6e8ef;
+      margin-top: 10px;
+      font-size: 0.85rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 153, 51, 0.14);
+      color: var(--saffron);
+      border: 1px solid rgba(255, 153, 51, 0.35);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    footer { color: var(--muted); font-size: 0.85rem; margin-top: 32px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">▶</div>
+        <div>
+          <strong>Ramji Live App</strong><br />
+          <small style="color: var(--muted);">com.ramjilive.app • Android 8.0–16</small>
+        </div>
+      </div>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">हिन्दी में देखें</button>
+    </header>
+
+    <section class="hero">
+      <span class="badge" data-en="Lenovo Legion Tab &amp; FS 18 Landscape Ready" data-hi="Lenovo Legion Tab और FS 18 लैंडस्केप के लिए तैयार">Lenovo Legion Tab &amp; FS 18 Landscape Ready</span>
+      <h1 data-en="Stream Your Screen to <span class='accent'>YouTube Live</span> in 60 Seconds" data-hi="60 सेकंड में अपनी स्क्रीन <span class='accent'>YouTube Live</span> पर स्ट्रीम करें">Stream Your Screen to <span class="accent">YouTube Live</span> in 60 Seconds</h1>
+      <p class="subtitle" data-en="Built with Kotlin, Jetpack Compose, Material 3, and RootEncoder 2.8.2. Full Android 14/15/16 MediaProjection compliance, draggable floating bubble controller, adaptive bitrate, and Universal App Drawer." data-hi="Kotlin, Jetpack Compose, Material 3 और RootEncoder 2.8.2 के साथ निर्मित। Android 14/15/16 MediaProjection अनुपालन, फ्लोटिंग बबल कंट्रोलर, एडेप्टिव बिटरेट और यूनिवर्सल ऐप ड्रॉअर।">
+        Built with Kotlin, Jetpack Compose, Material 3, and RootEncoder 2.8.2. Full Android 14/15/16 MediaProjection compliance, draggable floating bubble controller, adaptive bitrate, and Universal App Drawer.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="../releases/latest/download/app-release.apk" data-en="Download Latest APK" data-hi="नवीनतम APK डाउनलोड करें">Download Latest APK</a>
+        <a class="btn-secondary" href="../releases/latest/download/app-release.apk.sha256" data-en="Download SHA-256 Checksum" data-hi="SHA-256 चेकसम डाउनलोड करें">Download SHA-256 Checksum</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <h2 data-en="3 Streaming Modes" data-hi="3 स्ट्रीमिंग मोड">3 Streaming Modes</h2>
+        <p data-en="YouTube Quick Stream Key (RTMPS primary/backup + optional RTMP fallback), optional YouTube OAuth 2.0 PKCE, and Custom RTMP/RTMPS servers." data-hi="YouTube क्विक स्ट्रीम की (RTMPS प्राइमरी/बैकअप + वैकल्पिक RTMP), वैकल्पिक YouTube OAuth 2.0 PKCE, और कस्टम RTMP/RTMPS सर्वर।">
+          YouTube Quick Stream Key (RTMPS primary/backup + optional RTMP fallback), optional YouTube OAuth 2.0 PKCE, and Custom RTMP/RTMPS servers.
+        </p>
+      </div>
+      <div class="card">
+        <h2 data-en="Legion Tab &amp; FS 18 Preset" data-hi="Legion Tab और FS 18 प्रीसेट">Legion Tab &amp; FS 18 Preset</h2>
+        <p data-en="1080p60 landscape capture at 6.5 Mbps with Mix Audio (Game + Mic), constant-FPS GL force-render, and one-tap FS 18 pinned launch." data-hi="6.5 Mbps पर 1080p60 लैंडस्केप कैप्चर, मिक्स ऑडियो (गेम + माइक), और एक-टैप FS 18 पिन लॉन्च।">
+          1080p60 landscape capture at 6.5 Mbps with Mix Audio (Game + Mic), constant-FPS GL force-render, and one-tap FS 18 pinned launch.
+        </p>
+      </div>
+      <div class="card">
+        <h2 data-en="Floating Bubble &amp; Privacy Pause" data-hi="फ्लोटिंग बबल और प्राइवेसी पॉज़">Floating Bubble &amp; Privacy Pause</h2>
+        <p data-en="Edge-snapping live pill displays timer and bitrate, with instant Mute, Privacy Pause, Stop, and Reopen controls over any game." data-hi="एज-स्नैपिंग लाइव पिल पर टाइमर और बिटरेट दिखता है, साथ ही म्यूट, प्राइवेसी पॉज़, स्टॉप और रीओपन बटन।">
+          Edge-snapping live pill displays timer and bitrate, with instant Mute, Privacy Pause, Stop, and Reopen controls over any game.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-en="Install &amp; Verify SHA-256" data-hi="इंस्टॉल करें और SHA-256 सत्यापित करें">Install &amp; Verify SHA-256</h2>
+      <ol>
+        <li data-en="Download <code>app-release.apk</code> and <code>app-release.apk.sha256</code> from GitHub Releases." data-hi="GitHub Releases से <code>app-release.apk</code> और <code>app-release.apk.sha256</code> डाउनलोड करें।">Download <code>app-release.apk</code> and <code>app-release.apk.sha256</code> from GitHub Releases.</li>
+        <li data-en="Verify integrity on Windows PowerShell before sideloading:" data-hi="साइडलोड करने से पहले Windows PowerShell पर फ़ाइल की जांच करें:">Verify integrity on Windows PowerShell before sideloading:</li>
+      </ol>
+      <pre>Get-FileHash .pp-release.apk -Algorithm SHA256
+Get-Content .pp-release.apk.sha256</pre>
+    </section>
+
+    <footer>
+      Ramji Live App • Built for Android 14/15/16 • Key-Redacted Logging
+    </footer>
+  </div>
+
+  <script>
+    let currentLang = "en";
+    function toggleLang() {
+      currentLang = currentLang === "en" ? "hi" : "en";
+      document.documentElement.lang = currentLang;
+      document.getElementById("langToggle").textContent = currentLang === "en" ? "हिन्दी में देखें" : "View in English";
+      document.querySelectorAll("[data-en]").forEach(el => {
+        el.innerHTML = el.getAttribute("data-" + currentLang);
+      });
+    }
+  </script>
+</body>
+</html>

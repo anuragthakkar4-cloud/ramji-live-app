@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apni Stream — 2026 Version</title>
+  <link rel="stylesheet" href="renderer.css" />
+</head>
+<body>
+  <!-- LOGIN VIEW -->
+  <div id="loginView" class="login-screen">
+    <div class="login-card">
+      <div class="login-top">
+        <button class="pill-btn" onclick="toggleLang()" id="loginLangBtn">हिन्दी</button>
+      </div>
+      <img src="assets/apni-stream-logo.png" alt="Apni Stream" class="brand-logo" />
+      <p class="muted center" data-en="2026 Version • Made by Anurag_visuals" data-hi="2026 वर्ज़न • Made by Anurag_visuals">2026 Version • Made by Anurag_visuals</p>
+
+      <div class="seg-tabs">
+        <button id="tabSignIn" class="seg-btn active" onclick="setLoginMode(false)" data-en="Sign In" data-hi="लॉग इन">Sign In</button>
+        <button id="tabNewUser" class="seg-btn" onclick="setLoginMode(true)" data-en="New User" data-hi="नया यूज़र">New User</button>
+      </div>
+
+      <div id="newUserNameWrap" class="field hidden">
+        <label data-en="Your Name / Channel Name" data-hi="आपका नाम / चैनल नाम">Your Name / Channel Name</label>
+        <input id="loginName" type="text" placeholder="e.g. Anurag Visuals" />
+      </div>
+
+      <div class="field">
+        <label data-en="Google / YouTube Email" data-hi="Google / YouTube ईमेल">Google / YouTube Email</label>
+        <input id="loginEmail" type="email" placeholder="you@gmail.com" />
+      </div>
+
+      <p id="loginError" class="warn-text hidden"></p>
+      <button class="primary-btn full" onclick="submitLogin()" id="loginSubmitBtn">Continue to Apni Stream</button>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="appView" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="menuToggleBtn" onclick="toggleDrawer()" title="Menu">☰</button>
+        <button class="avatar-btn" id="profileAvatarBtn" onclick="openProfile()" title="Profile">A</button>
+        <img src="assets/apni-stream-icon.png" alt="" class="top-icon" />
+        <span class="brand-title" data-en="Apni Stream" data-hi="अपनी स्ट्रीम">Apni Stream</span>
+      </div>
+      <div class="topbar-right">
+        <button class="pill-btn" onclick="toggleLang()" id="appLangBtn">हिन्दी</button>
+      </div>
+    </header>
+
+    <div class="body-wrap">
+      <!-- TOGGLEABLE LEFT DRAWER -->
+      <aside id="sideDrawer" class="drawer hidden">
+        <button class="nav-item active" data-page="stream" onclick="showPage('stream')">📺 <span data-en="Live Stream" data-hi="लाइव स्ट्रीम">Live Stream</span></button>
+        <button class="nav-item" data-page="studio" onclick="showPage('studio')">✏️ <span data-en="Title & Thumbnail" data-hi="टाइटल और थंबनेल">Title & Thumbnail</span></button>
+        <button class="nav-item" data-page="software" onclick="showPage('software')">💻 <span data-en="Installed Software" data-hi="इंस्टॉल्ड सॉफ्टवेयर">Installed Software</span></button>
+        <button class="nav-item" data-page="guide" onclick="showPage('guide')">📖 <span data-en="How to Connect YT" data-hi="YouTube कैसे जोड़ें">How to Connect YT</span></button>
+        <button class="nav-item" data-page="help" onclick="showPage('help')">🛟 <span data-en="Help & Support" data-hi="हेल्प और सपोर्ट">Help & Support</span></button>
+        <div class="drawer-footer">
+          <small>2026 Version (v2.0.0)<br/>Made by Anurag_visuals</small>
+        </div>
+      </aside>
+
+      <main class="content">
+        <!-- LIVE STREAM PAGE -->
+        <section id="page-stream" class="page active">
+          <div class="card">
+            <div class="row-between">
+              <h2 id="streamStatusBadge" class="status-idle">IDLE</h2>
+              <span id="streamTimer" class="muted">00:00</span>
+            </div>
+            <p id="streamStatusMsg" class="muted"></p>
+            <div class="row-gap">
+              <button id="goLiveBtn" class="primary-btn" onclick="toggleLive()" data-en="Go Live" data-hi="लाइव शुरू करें">Go Live</button>
+              <button class="ghost-btn" onclick="showPage('studio')" data-en="Edit Title / Thumbnail" data-hi="टाइटल / थंबनेल बदलें">Edit Title / Thumbnail</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-en="Broadcast Destination" data-hi="प्रसारण गंतव्य">Broadcast Destination</h3>
+            <div class="field">
+              <label data-en="Server Route" data-hi="सर्वर रूट">Server Route</label>
+              <select id="serverRoute" onchange="saveSettings()">
+                <option value="rtmps://a.rtmps.youtube.com/live2">YouTube RTMPS Primary</option>
+                <option value="rtmps://b.rtmps.youtube.com/live2">YouTube RTMPS Backup</option>
+                <option value="rtmp://a.rtmp.youtube.com/live2">YouTube RTMP Fallback</option>
+                <option value="custom">Custom RTMP / RTMPS</option>
+              </select>
+            </div>
+            <div id="customUrlWrap" class="field hidden">
+              <label>Custom RTMP/RTMPS URL</label>
+              <input id="customUrl" type="text" placeholder="rtmps://live.example.com/app" oninput="saveSettings()" />
+            </div>
+            <div class="field">
+              <label data-en="YouTube Stream Key" data-hi="YouTube स्ट्रीम की">YouTube Stream Key</label>
+              <input id="streamKey" type="password" placeholder="xxxx-xxxx-xxxx-xxxx" oninput="saveSettings()" />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label>Quality</label>
+                <select id="streamBitrate" onchange="saveSettings()">
+                  <option value="6500k">1080p Pro (6.5 Mbps)</option>
+                  <option value="4500k">720p Balanced (4.5 Mbps)</option>
+                  <option value="2500k">Data Saver (2.5 Mbps)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>FPS</label>
+                <select id="streamFps" onchange="saveSettings()">
+                  <option value="60">60 FPS</option>
+                  <option value="30" selected>30 FPS</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- TITLE, DESCRIPTION & THUMBNAIL PAGE -->
+        <section id="page-studio" class="page">
+          <div class="card">
+            <h2 data-en="YouTube Live Title, Description & Thumbnail" data-hi="YouTube लाइव टाइटल, डिस्क्रिप्शन और थंबनेल">YouTube Live Title, Description & Thumbnail</h2>
+            <div class="field">
+              <label data-en="Stream Title" data-hi="स्ट्रीम टाइटल">Stream Title</label>
+              <input id="ytTitle" type="text" placeholder="Enter live stream title..." oninput="saveSettings()" />
+            </div>
+            <div class="field">
+              <label data-en="Stream Description" data-hi="स्ट्रीम डिस्क्रिप्शन">Stream Description</label>
+              <textarea id="ytDesc" rows="4" placeholder="Enter description, links, hashtags..." oninput="saveSettings()"></textarea>
+            </div>
+            <div class="thumb-box" id="thumbPreview">
+              <span class="muted" data-en="No thumbnail selected (1280×720 recommended)" data-hi="कोई थंबनेल चुना नहीं गया (1280×720 बेहतर है)">No thumbnail selected (1280×720 recommended)</span>
+            </div>
+            <div class="row-gap">
+              <button class="primary-btn" onclick="chooseThumbnail()" data-en="Select Thumbnail" data-hi="थंबनेल चुनें">Select Thumbnail</button>
+              <button class="ghost-btn" onclick="clearTopic()" data-en="Change Topic / Clear" data-hi="नया टॉपिक / साफ़ करें">Change Topic / Clear</button>
+            </div>
+            <p id="studioSaved" class="ok-text hidden">✓ Saved for next broadcast!</p>
+          </div>
+        </section>
+
+        <!-- INSTALLED SOFTWARE PAGE (REAL PC SOFTWARE ONLY) -->
+        <section id="page-software" class="page">
+          <div class="card">
+            <div class="row-between">
+              <h2 data-en="Installed Software on This PC" data-hi="इस PC में इंस्टॉल सॉफ्टवेयर">Installed Software on This PC</h2>
+              <button class="ghost-btn" onclick="loadSoftware()" data-en="Refresh" data-hi="रिफ्रेश">Refresh</button>
+            </div>
+            <div class="field">
+              <input id="softwareSearch" type="text" placeholder="Search installed software..." oninput="renderSoftware()" />
+            </div>
+            <div id="softwareList" class="software-list"></div>
+          </div>
+        </section>
+
+        <!-- EASY INSTRUCTIONS PAGE -->
+        <section id="page-guide" class="page">
+          <div class="card">
+            <h2 data-en="How to Connect YouTube (Easy Guide)" data-hi="YouTube से कैसे जोड़ें (आसान गाइड)">How to Connect YouTube (Easy Guide)</h2>
+            <ol class="guide-list">
+              <li><strong data-en="Open YouTube Studio:" data-hi="YouTube Studio खोलें:">Open YouTube Studio:</strong> studio.youtube.com → Create (+) → Go Live.</li>
+              <li><strong data-en="Copy Stream Key:" data-hi="Stream Key कॉपी करें:">Copy Stream Key:</strong> Copy your Stream Key from Stream Settings (keep it secret).</li>
+              <li><strong data-en="Paste in Apni Stream:" data-hi="Apni Stream में पेस्ट करें:">Paste in Apni Stream:</strong> Open ☰ → Live Stream and paste your key.</li>
+              <li><strong data-en="Set Title & Thumbnail:" data-hi="टाइटल और थंबनेल सेट करें:">Set Title & Thumbnail:</strong> Open ☰ → Title & Thumbnail to update for every new topic.</li>
+              <li><strong data-en="Start Streaming:" data-hi="स्ट्रीम शुरू करें:">Start Streaming:</strong> Click Go Live. (On Windows PC, make sure FFmpeg is installed in PATH for live desktop encoding.)</li>
+            </ol>
+          </div>
+        </section>
+
+        <!-- HELP & SUPPORT PAGE -->
+        <section id="page-help" class="page">
+          <div class="card center-col">
+            <img src="assets/apni-stream-logo.png" alt="Apni Stream" class="brand-logo small" />
+            <h2 data-en="Help & Support" data-hi="हेल्प और सपोर्ट">Help & Support</h2>
+            <p class="accent-text"><strong>Made by Anurag_visuals</strong></p>
+            <p class="muted">2026 Version (v2.0.0)</p>
+            <div class="support-box">
+              <p>📞 <strong>Phone:</strong> 6267150216</p>
+              <p>✉️ <strong>Email:</strong> anuragthakkar4@gmail.com</p>
+            </div>
+            <div class="row-gap">
+              <button class="primary-btn" onclick="window.apniStream.openExternal('tel:6267150216')">Call 6267150216</button>
+              <button class="ghost-btn" onclick="window.apniStream.openExternal('mailto:anuragthakkar4@gmail.com?subject=Apni%20Stream%202026%20Support')">Email Support</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal hidden" onclick="closeProfile(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="profile-head">
+        <div class="avatar-btn large" id="modalAvatar">A</div>
+        <div>
+          <h3 id="modalName">Creator</h3>
+          <p id="modalEmail" class="muted">you@gmail.com</p>
+          <span id="modalBadge" class="badge">Signed In</span>
+        </div>
+      </div>
+      <p class="muted">Apni Stream • 2026 Version (v2.0.0)<br/>Made by Anurag_visuals</p>
+      <div class="row-gap">
+        <button class="danger-btn" onclick="signOut()" data-en="Sign Out / Switch Account" data-hi="साइन आउट / अकाउंट बदलें">Sign Out / Switch Account</button>
+        <button class="ghost-btn" onclick="document.getElementById('profileModal').classList.add('hidden')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "name": "apni-stream-desktop",
+  "productName": "Apni Stream",
+  "version": "2026.2.0",
+  "description": "Apni Stream — Cross-platform YouTube Live & Screen Streaming (2026 Version by Anurag_visuals)",
+  "main": "main.js",
+  "author": "Anurag_visuals <anuragthakkar4@gmail.com>",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.apnistream.desktop",
+    "productName": "Apni Stream",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.html",
+      "renderer.css",
+      "renderer.js",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/apni-stream.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "Apni-Stream-${version}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Apni Stream"
+    }
+  }
+}

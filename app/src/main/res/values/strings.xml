@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Apni Stream</string>
+    <string name="notification_channel_name">Apni Stream Broadcast</string>
+    <string name="notification_channel_desc">Active screen and audio live stream notification</string>
+    <string name="notification_title_live">Apni Stream — Broadcasting</string>
+    <string name="notification_title_paused">Apni Stream — Privacy Paused</string>
+    <string name="notification_title_reconnecting">Apni Stream — Reconnecting</string>
+    <string name="notification_action_stop">Stop</string>
+</resources>

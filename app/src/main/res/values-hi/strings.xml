@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">अपनी स्ट्रीम</string>
+    <string name="notification_channel_name">अपनी स्ट्रीम प्रसारण</string>
+    <string name="notification_channel_desc">सक्रिय स्क्रीन और ऑडियो लाइव स्ट्रीम सूचना</string>
+    <string name="notification_title_live">अपनी स्ट्रीम — लाइव प्रसारण जारी</string>
+    <string name="notification_title_paused">अपनी स्ट्रीम — प्राइवेसी पॉज़</string>
+    <string name="notification_title_reconnecting">अपनी स्ट्रीम — पुनः जुड़ रहा है</string>
+    <string name="notification_action_stop">रोकें</string>
+</resources>

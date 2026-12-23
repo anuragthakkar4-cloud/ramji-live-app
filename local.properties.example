@@ -1,0 +1,4 @@
+# Copy this file to local.properties (do not commit local.properties)
+# Optional YouTube OAuth 2.0 (Mode B). Leave blank if using Stream Key (Mode A) or Custom RTMP (Mode C).
+YOUTUBE_OAUTH_CLIENT_ID=
+YOUTUBE_OAUTH_REDIRECT_URI=com.ramjilive.app:/oauth2redirect
